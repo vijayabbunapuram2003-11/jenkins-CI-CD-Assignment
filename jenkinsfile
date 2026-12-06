@@ -1,0 +1,49 @@
+
+pipeline {
+    agent any
+
+    triggers {
+        pollSCM('H/2 * * * *')
+    }
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                echo 'Downloading source code from GitHub'
+                checkout scm
+            }
+        }
+
+        stage('Build') {
+            steps {
+                echo 'Starting build'
+                bat 'echo Application build successful'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                echo 'Starting testing'
+                bat 'echo All tests passed'
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                echo 'Starting deployment'
+                bat 'echo Application deployed successfully'
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'Pipeline completed successfully'
+        }
+
+        failure {
+            echo 'Pipeline failed'
+        }
+    }
+}
